@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.insurancedemo.ui.home.HomeFragment"
+        android:label="@string/nav_home"
+        tools:layout="@layout/fragment_home">
+
+        <!-- Add the missing actions for HomeFragment -->
+        <action
+            android:id="@+id/action_home_to_policies"
+            app:destination="@id/navigation_policies" />
+
+        <action
+            android:id="@+id/action_home_to_claim"
+            app:destination="@id/navigation_claims" />
+
+        <action
+            android:id="@+id/action_home_to_policy_detail"
+            app:destination="@id/policy_detail_fragment" />
+
+        <action
+            android:id="@+id/action_home_to_claim_detail"
+            app:destination="@id/claim_detail_fragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_policies"
+        android:name="com.example.insurancedemo.ui.policy.PolicyFragment"
+        android:label="@string/nav_policies"
+        tools:layout="@layout/fragment_policy" />
+
+    <fragment
+        android:id="@+id/navigation_claims"
+        android:name="com.example.insurancedemo.ui.claim.ClaimFragment"
+        android:label="@string/nav_claims"
+        tools:layout="@layout/fragment_claim">
+
+        <action
+            android:id="@+id/action_claim_to_claim_detail"
+            app:destination="@id/claim_detail_fragment" />
+
+        <action
+            android:id="@+id/action_claim_to_claim_activity"
+            app:destination="@id/claim_activity" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_profile"
+        android:name="com.example.insurancedemo.ui.profile.ProfileFragment"
+        android:label="@string/nav_profile"
+        tools:layout="@layout/fragment_profile">
+
+        <!-- Add the missing action for ProfileFragment -->
+        <action
+            android:id="@+id/action_profile_to_profile_activity"
+            app:destination="@id/profile_activity" />
+    </fragment>
+
+    <!-- Add the destinations -->
+    <fragment
+        android:id="@+id/claim_detail_fragment"
+        android:name="com.example.insurancedemo.ui.claim.ClaimDetailFragment"
+        android:label="Claim Detail"
+        tools:layout="@layout/fragment_claim_detail">
+
+        <argument
+            android:name="claimId"
+            app:argType="string" />
+    </fragment>
+
+    <!-- Add PolicyDetailFragment destination -->
+    <fragment
+        android:id="@+id/policy_detail_fragment"
+        android:name="com.example.insurancedemo.ui.policy.PolicyDetailFragment"
+        android:label="Policy Detail"
+        tools:layout="@layout/fragment_policy_detail">
+
+        <argument
+            android:name="policyId"
+            app:argType="string" />
+    </fragment>
+
+    <activity
+        android:id="@+id/claim_activity"
+        android:name="com.example.insurancedemo.ui.claim.ClaimActivity"
+        android:label="Submit Claim" />
+
+    <!-- Add ProfileActivity destination -->
+    <activity
+        android:id="@+id/profile_activity"
+        android:name="com.example.insurancedemo.ui.profile.ProfileActivity"
+        android:label="Edit Profile" />
+
+</navigation>
